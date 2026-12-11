@@ -2,7 +2,7 @@
 
 Praktikum 10 Pemrograman Web: class & object, class library (Form dan Database), serta kerangka aplikasi modular dengan front controller, routing whitelist, template, dan URL rewrite.
 
-- **Nama / NIM / Kelas:** _(isi sendiri)_
+- **Kiki  Dwi Aprilianto**
 
 ## Deskripsi Project
 
@@ -42,9 +42,6 @@ Semua pengaturan ada di `config.php`:
 | `password` | _(kosong)_        | Password database                               |
 | `db_name`  | `latihan_oop`     | Nama database (dibuat oleh `database.sql`)      |
 | `base_url` | `/lab10_php_oop`  | Path folder project di web server (untuk link)  |
-
-> Jika nama folder project diganti (atau project dipasang di root virtual host), ubah **`base_url`** di `config.php` **dan** **`RewriteBase`** di `.htaccess` agar keduanya sama. Untuk root domain, isi `base_url` dengan `""` dan `RewriteBase /`.
-> Jangan mengunggah kredensial database produksi ke repository publik.
 
 ## Struktur Folder
 
@@ -88,7 +85,6 @@ Router memakai `PATH_INFO` dan hanya memuat route yang terdaftar di whitelist `$
 | `/lab10_php_oop/artikel/hapus`       | `module/artikel/hapus.php`     | Hapus artikel (hanya POST, GET -> 405) |
 | `/lab10_php_oop/<lainnya>`           | -                              | Halaman 404                         |
 
-Halaman demo (file nyata, tidak lewat router): `mobil.php`, `form_input.php`, `form_user.php`, `test_koneksi.php`.
 
 ## Alur Kerja
 
@@ -98,33 +94,6 @@ Browser -> Apache + .htaccess -> index.php (router)
         -> template/header.php -> module/<modul>/<halaman>.php (Form + Database)
         -> template/footer.php -> HTML ke browser
 ```
-
-## Langkah Pengujian
-
-1. **Koneksi:** buka `/lab10_php_oop/test_koneksi.php` -> muncul "Koneksi database berhasil."
-2. **Class Mobil:** buka `/lab10_php_oop/mobil.php` -> mobil pertama berwarna Biru lalu Merah setelah `gantiWarna()`, mobil kedua tetap Hijau (object saling independen).
-3. **Class Form:** buka `/lab10_php_oop/form_input.php` -> semua tipe field tampil.
-4. **Form + Database:** buka `/lab10_php_oop/form_user.php`, simpan pengguna; coba email tidak valid dan email yang sama dua kali.
-5. **Routing:**
-   - `/lab10_php_oop/artikel/index` -> daftar artikel tampil.
-   - `/lab10_php_oop/artikel/tambah` -> form tampil.
-   - `/lab10_php_oop/artikel/ubah?id=1` -> form terisi data artikel 1.
-   - `/lab10_php_oop/admin/rahasia` -> **404**.
-6. **CRUD artikel:**
-   - Tambah artikel (coba juga judul berisi tanda kutip, `<b>` dan karakter khusus -> tersimpan apa adanya, tampil ter-escape).
-   - Kosongkan judul lalu simpan -> pesan kesalahan muncul dan isi yang sudah diketik tidak hilang.
-   - Ubah artikel, lalu hapus artikel (ada konfirmasi).
-   - `/lab10_php_oop/artikel/ubah?id=99999` -> 404.
-
-## Catatan Implementasi
-
-- **Prepared statement:** seluruh nilai dari pengguna dikirim lewat `bind_param`, tidak digabung ke string SQL. Nama tabel/kolom tidak bisa menjadi parameter, sehingga dibatasi lewat daftar `$schema` di `Database.php`.
-- **Escaping:** semua nilai yang dicetak ke HTML melalui `htmlspecialchars` (`e()` pada halaman, `Form::e()` pada form).
-- **Validasi server-side** pada tambah/ubah artikel (judul wajib dan maksimal 200 karakter, isi wajib).
-- **`Form::setValues()`** ditambahkan agar form ubah dapat terisi data lama dan input tidak hilang saat validasi gagal. Field password tidak pernah diisi ulang.
-- **Route `artikel/hapus`** ditambahkan ke whitelist agar CRUD lengkap; hanya menerima POST.
-- **Pesan flash** (berhasil/gagal) disimpan di session dan ditampilkan sekali setelah redirect.
-- Aplikasi ini belum memakai token CSRF dan autentikasi karena tidak dibahas di modul.
 
 ## Troubleshooting
 
